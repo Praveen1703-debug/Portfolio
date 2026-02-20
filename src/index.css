@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cursor-x: 0px;
+    --cursor-y: 0px;
+  }
+
+  * {
+    cursor: none !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-lime text-ink-900;
+  }
+
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-lime rounded-full;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 md:px-12 lg:px-16;
+  }
+
+  .section-label {
+    @apply flex items-center gap-3 text-lime text-xs font-mono font-medium tracking-[0.15em] uppercase mb-4;
+  }
+
+  .section-label::before {
+    content: '';
+    @apply w-8 h-px bg-lime flex-shrink-0;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #CBFF47 0%, #7B61FF 100%);
+  }
+
+  .glass-card {
+    @apply bg-ink-800/60 backdrop-blur-xl border border-white/[0.06] rounded-2xl;
+  }
+
+  .glass-card-light {
+    @apply bg-white/70 backdrop-blur-xl border border-black/[0.06] rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-lime text-ink-900 font-display font-bold text-sm
+    px-6 py-3 rounded-full transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lime
+    active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-lime/50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-ink-300 font-medium text-sm
+    border border-white/[0.08] px-6 py-3 rounded-full transition-all duration-200
+    hover:border-white/20 hover:text-white hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .nav-link {
+    @apply relative text-ink-300 text-xs font-medium tracking-[0.08em] uppercase
+    transition-colors duration-200 hover:text-white;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-px bg-lime transition-all duration-300;
+  }
+
+  .nav-link:hover::after, .nav-link.active::after {
+    @apply w-full;
+  }
+
+  .skill-bar-track {
+    @apply h-1 bg-ink-700 rounded-full overflow-hidden;
+  }
+
+  .skill-bar-fill {
+    @apply h-full rounded-full transition-all duration-1000 ease-out;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+}
+
+/* Animated gradient border */
+.gradient-border {
+  position: relative;
+  background: linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(135deg, #CBFF47, #7B61FF, #FF6B47) border-box;
+  border: 1px solid transparent;
+}
+
+/* Cursor */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #CBFF47;
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, opacity 0.2s;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid rgba(203, 255, 71, 0.6);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease, opacity 0.2s;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring.hovering {
+  width: 48px;
+  height: 48px;
+  background: rgba(203, 255, 71, 0.08);
+  border-color: #CBFF47;
+}
+
+/* Project card hover effects */
+.project-card-hover {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.35s ease;
+}
+
+.project-card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+}
+
+/* Marquee */
+.marquee-container {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
