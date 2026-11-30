@@ -24,7 +24,7 @@ function SkillBar({ name, level, barColor, animated, delay }) {
 
 function CategoryCard({ category, animated }) {
   return (
-    <div className="group relative bg-ink-800 border border-white/[0.06] rounded-2xl p-7 hover:border-white/[0.1] transition-all duration-300 hover:-translate-y-1">
+    <div className="group relative bg-ink-900 border border-white/[0.08] rounded-2xl p-7 hover:border-white/[0.14] transition-all duration-300 hover:-translate-y-1">
       {/* Top accent line */}
       <div className={`absolute top-0 left-6 right-6 h-px bg-gradient-to-r ${category.barColor} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
 
@@ -70,7 +70,7 @@ export default function Skills() {
   }, [inView]);
 
   return (
-    <section id="skills" className="py-24 bg-ink-800/30">
+    <section id="skills" className="py-24 bg-[#15141A]">
       <div className="section-container" ref={ref}>
         {/* Header */}
         <div className="max-w-2xl mb-16">
@@ -103,7 +103,7 @@ export default function Skills() {
         </div>
 
         {/* Bottom tools strip */}
-        <div className="mt-12 bg-ink-800 border border-white/[0.06] rounded-2xl p-6">
+        <div className="mt-12 bg-ink-900 border border-white/[0.08] rounded-2xl p-6">
           <p className="text-xs font-mono text-ink-500 uppercase tracking-[0.12em] mb-5">Tools & Ecosystem</p>
           <div className="flex flex-wrap gap-2">
             {[

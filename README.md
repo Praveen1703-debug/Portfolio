@@ -89,6 +89,13 @@ npm run build
 npm run preview
 ```
 
+## GitHub Pages Deployment
+
+The `main` branch is deployed to GitHub Pages by the workflow in
+`.github/workflows/deploy.yml`. Set the repository's Pages source to **GitHub
+Actions** in **Settings → Pages**. The site will be available at
+https://praveen1703-debug.github.io/Portfolio/.
+
 ---
 
 ## ✦ Customization
